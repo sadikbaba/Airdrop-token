@@ -57,11 +57,11 @@ contract Airdrop is EIP712, ReentrancyGuard {
         returns (bool)
     {
         address actualSigner = ECDSA.recover(digest, v, r, s);
-         if(actualSigner != account){
+        if (actualSigner != account) {
             revert InvalidSignature();
-         }
+        }
 
-         return true;
+        return true;
     }
 
     function getHasClaimed(address account) public view returns (bool) {

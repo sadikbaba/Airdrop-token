@@ -74,7 +74,7 @@ contract testAirdrop is Test {
         bytes32 S = "fake signature";
 
         (v, r, s) = vm.sign(pKey, digest);
-         vm.expectRevert();
+        vm.expectRevert();
         airdrop.claim(user, amountToClaim, v, r, S);
     }
 
@@ -93,18 +93,17 @@ contract testAirdrop is Test {
         airdrop.isValidSignature(user, digest, v, r, s);
     }
 
-    function testisValidSignature_andRevert() public  {
+    function testisValidSignature_andRevert() public {
         bytes32 digest = airdrop.getMessageHash(user, amountToClaim);
 
         uint8 v;
         bytes32 r;
         bytes32 s;
 
-        bytes32 S ;
-       (v, r, S) = vm.sign(pKey, digest);
-     
-        
-       vm.expectRevert();
+        bytes32 S;
+        (v, r, S) = vm.sign(pKey, digest);
+
+        vm.expectRevert();
         airdrop.isValidSignature(user, digest, v, r, s);
     }
 }
