@@ -1,0 +1,103 @@
+Compiling 46 files with Solc 0.8.30
+Solc 0.8.30 finished in 521.78ms
+Compiler run successful!
+Analysing contracts...
+Running tests...
+
+Ran 1 test for test/testAirdrp.t.sol:testAirdrop
+[PASS] test_claimAirdropSuccess() (gas: 118766)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.65ms (833.68µs CPU time)
+
+Ran 1 test suite in 4.32ms (1.65ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+src/Airdrop.sol:
+- Line (location: (source ID: 43, lines: 29..32, bytes: 963..1064), hits: 1) -> "constructor(IERC20 airdropAddres..._AIRDROP = airdropAddress;\n    }"
+- Function "constructor" (location: (source ID: 43, lines: 29..32, bytes: 963..1064), hits: 1) -> "constructor(IERC20 airdropAddres..._AIRDROP = airdropAddress;\n    }"
+- Line (location: (source ID: 43, lines: 30..31, bytes: 1031..1057), hits: 1) -> "I_AIRDROP = airdropAddress"
+- Statement (location: (source ID: 43, lines: 30..31, bytes: 1031..1057), hits: 1) -> "I_AIRDROP = airdropAddress"
+- Line (location: (source ID: 43, lines: 33..50, bytes: 1070..1590), hits: 1) -> "function claim(address account, ...Transfer(account, amount);\n    }"
+- Function "claim" (location: (source ID: 43, lines: 33..50, bytes: 1070..1590), hits: 1) -> "function claim(address account, ...Transfer(account, amount);\n    }"
+- Line (location: (source ID: 43, lines: 35..38, bytes: 1214..1263), hits: 0) -> "{\n            revert already_claimed();\n        }"
+- Branch (branch: 0, path: 0) (location: (source ID: 43, lines: 35..38, bytes: 1214..1263), hits: 0) -> "{\n            revert already_claimed();\n        }"
+- Line (location: (source ID: 43, lines: 36..37, bytes: 1228..1252), hits: 0) -> "revert already_claimed()"
+- Statement (location: (source ID: 43, lines: 36..37, bytes: 1228..1252), hits: 0) -> "revert already_claimed()"
+- Line (location: (source ID: 43, lines: 39..40, bytes: 1273..1321), hits: 1) -> "bytes32 digest = getMessageHash(account, amount)"
+- Statement (location: (source ID: 43, lines: 39..40, bytes: 1273..1321), hits: 1) -> "bytes32 digest = getMessageHash(account, amount)"
+- Statement (location: (source ID: 43, lines: 39..40, bytes: 1290..1321), hits: 1) -> "getMessageHash(account, amount)"
+- Line (location: (source ID: 43, lines: 41..42, bytes: 1336..1379), hits: 1) -> "!isValidSignature(account, digest, v, r, s)"
+- Statement (location: (source ID: 43, lines: 41..42, bytes: 1336..1379), hits: 1) -> "!isValidSignature(account, digest, v, r, s)"
+- Branch (branch: 1, path: 0) (location: (source ID: 43, lines: 41..44, bytes: 1381..1432), hits: 0) -> "{\n            revert invalid_signature();\n        }"
+- Line (location: (source ID: 43, lines: 42..43, bytes: 1395..1421), hits: 0) -> "revert invalid_signature()"
+- Statement (location: (source ID: 43, lines: 42..43, bytes: 1395..1421), hits: 0) -> "revert invalid_signature()"
+- Line (location: (source ID: 43, lines: 45..46, bytes: 1442..1468), hits: 1) -> "hasClaimed[account] = true"
+- Statement (location: (source ID: 43, lines: 45..46, bytes: 1442..1468), hits: 1) -> "hasClaimed[account] = true"
+- Line (location: (source ID: 43, lines: 46..47, bytes: 1478..1495), hits: 1) -> "nonce[account] ++"
+- Statement (location: (source ID: 43, lines: 46..47, bytes: 1478..1495), hits: 1) -> "nonce[account] ++"
+- Line (location: (source ID: 43, lines: 47..48, bytes: 1505..1534), hits: 1) -> "emit Claimed(account, amount)"
+- Statement (location: (source ID: 43, lines: 47..48, bytes: 1505..1534), hits: 1) -> "emit Claimed(account, amount)"
+- Line (location: (source ID: 43, lines: 48..49, bytes: 1544..1583), hits: 1) -> "I_AIRDROP.safeTransfer(account, amount)"
+- Statement (location: (source ID: 43, lines: 48..49, bytes: 1544..1583), hits: 1) -> "I_AIRDROP.safeTransfer(account, amount)"
+- Line (location: (source ID: 43, lines: 51..54, bytes: 1596..1812), hits: 1) -> "function getMessageHash(address ...ount, amount: amount}))));\n    }"
+- Function "getMessageHash" (location: (source ID: 43, lines: 51..54, bytes: 1596..1812), hits: 1) -> "function getMessageHash(address ...ount, amount: amount}))));\n    }"
+- Line (location: (source ID: 43, lines: 52..53, bytes: 1693..1805), hits: 2) -> "return _hashTypedDataV4(keccak25...nt: account, amount: amount}))))"
+- Statement (location: (source ID: 43, lines: 52..53, bytes: 1693..1805), hits: 2) -> "return _hashTypedDataV4(keccak25...nt: account, amount: amount}))))"
+- Statement (location: (source ID: 43, lines: 52..53, bytes: 1700..1805), hits: 2) -> "_hashTypedDataV4(keccak256(abi.e...nt: account, amount: amount}))))"
+- Line (location: (source ID: 43, lines: 55..63, bytes: 1818..2075), hits: 0) -> "function isValidSignature(addres...(actualSigner == account);\n    }"
+- Function "isValidSignature" (location: (source ID: 43, lines: 55..63, bytes: 1818..2075), hits: 0) -> "function isValidSignature(addres...(actualSigner == account);\n    }"
+- Line (location: (source ID: 43, lines: 60..61, bytes: 1973..2026), hits: 1) -> "address actualSigner = ECDSA.recover(digest, v, r, s)"
+- Statement (location: (source ID: 43, lines: 60..61, bytes: 1973..2026), hits: 1) -> "address actualSigner = ECDSA.recover(digest, v, r, s)"
+- Statement (location: (source ID: 43, lines: 60..61, bytes: 1996..2026), hits: 1) -> "ECDSA.recover(digest, v, r, s)"
+- Line (location: (source ID: 43, lines: 61..62, bytes: 2036..2068), hits: 1) -> "return (actualSigner == account)"
+- Statement (location: (source ID: 43, lines: 61..62, bytes: 2036..2068), hits: 1) -> "return (actualSigner == account)"
+
+src/token.sol:
+- Line (location: (source ID: 44, lines: 10..13, bytes: 299..394), hits: 1) -> "function mint(address to, uint25...        _mint(to, amount);\n    }"
+- Function "mint" (location: (source ID: 44, lines: 10..13, bytes: 299..394), hits: 1) -> "function mint(address to, uint25...        _mint(to, amount);\n    }"
+- Line (location: (source ID: 44, lines: 11..12, bytes: 370..387), hits: 1) -> "_mint(to, amount)"
+- Statement (location: (source ID: 44, lines: 11..12, bytes: 370..387), hits: 1) -> "_mint(to, amount)"
+
+Anchors for Contract "Token" (solc 0.8.30, source ID 44):
+-  runtime IC 395 -> Item 38: Line (location: (source ID: 44, lines: 10..13, bytes: 299..394), hits: 1)
+-  runtime IC 395 -> Item 39: Function "mint" (location: (source ID: 44, lines: 10..13, bytes: 299..394), hits: 1)
+-  runtime IC 915 -> Item 40: Line (location: (source ID: 44, lines: 11..12, bytes: 370..387), hits: 1)
+-  runtime IC 915 -> Item 41: Statement (location: (source ID: 44, lines: 11..12, bytes: 370..387), hits: 1)
+
+Anchors for Contract "Airdrop" (solc 0.8.30, source ID 43):
+- creation IC 6 -> Item 0: Line (location: (source ID: 43, lines: 29..32, bytes: 963..1064), hits: 1)
+- creation IC 6 -> Item 1: Function "constructor" (location: (source ID: 43, lines: 29..32, bytes: 963..1064), hits: 1)
+- creation IC 364 -> Item 2: Line (location: (source ID: 43, lines: 30..31, bytes: 1031..1057), hits: 1)
+- creation IC 364 -> Item 3: Statement (location: (source ID: 43, lines: 30..31, bytes: 1031..1057), hits: 1)
+-  runtime IC 210 -> Item 4: Line (location: (source ID: 43, lines: 33..50, bytes: 1070..1590), hits: 1)
+-  runtime IC 210 -> Item 5: Function "claim" (location: (source ID: 43, lines: 33..50, bytes: 1070..1590), hits: 1)
+-  runtime IC 698 -> Item 6: Line (location: (source ID: 43, lines: 35..38, bytes: 1214..1263), hits: 0)
+-  runtime IC 698 -> Item 7: Branch (branch: 0, path: 0) (location: (source ID: 43, lines: 35..38, bytes: 1214..1263), hits: 0)
+-  runtime IC 698 -> Item 8: Line (location: (source ID: 43, lines: 36..37, bytes: 1228..1252), hits: 0)
+-  runtime IC 698 -> Item 9: Statement (location: (source ID: 43, lines: 36..37, bytes: 1228..1252), hits: 0)
+-  runtime IC 748 -> Item 10: Line (location: (source ID: 43, lines: 39..40, bytes: 1273..1321), hits: 1)
+-  runtime IC 748 -> Item 11: Statement (location: (source ID: 43, lines: 39..40, bytes: 1273..1321), hits: 1)
+-  runtime IC 749 -> Item 12: Statement (location: (source ID: 43, lines: 39..40, bytes: 1290..1321), hits: 1)
+-  runtime IC 761 -> Item 13: Line (location: (source ID: 43, lines: 41..42, bytes: 1336..1379), hits: 1)
+-  runtime IC 761 -> Item 14: Statement (location: (source ID: 43, lines: 41..42, bytes: 1336..1379), hits: 1)
+-  runtime IC 778 -> Item 15: Branch (branch: 1, path: 0) (location: (source ID: 43, lines: 41..44, bytes: 1381..1432), hits: 0)
+-  runtime IC 778 -> Item 16: Line (location: (source ID: 43, lines: 42..43, bytes: 1395..1421), hits: 0)
+-  runtime IC 778 -> Item 17: Statement (location: (source ID: 43, lines: 42..43, bytes: 1395..1421), hits: 0)
+-  runtime IC 828 -> Item 18: Line (location: (source ID: 43, lines: 45..46, bytes: 1442..1468), hits: 1)
+-  runtime IC 828 -> Item 19: Statement (location: (source ID: 43, lines: 45..46, bytes: 1442..1468), hits: 1)
+-  runtime IC 913 -> Item 20: Line (location: (source ID: 43, lines: 46..47, bytes: 1478..1495), hits: 1)
+-  runtime IC 913 -> Item 21: Statement (location: (source ID: 43, lines: 46..47, bytes: 1478..1495), hits: 1)
+-  runtime IC 995 -> Item 22: Line (location: (source ID: 43, lines: 47..48, bytes: 1505..1534), hits: 1)
+-  runtime IC 995 -> Item 23: Statement (location: (source ID: 43, lines: 47..48, bytes: 1505..1534), hits: 1)
+-  runtime IC 1063 -> Item 24: Line (location: (source ID: 43, lines: 48..49, bytes: 1544..1583), hits: 1)
+-  runtime IC 1063 -> Item 25: Statement (location: (source ID: 43, lines: 48..49, bytes: 1544..1583), hits: 1)
+-  runtime IC 78 -> Item 26: Line (location: (source ID: 43, lines: 51..54, bytes: 1596..1812), hits: 1)
+-  runtime IC 78 -> Item 27: Function "getMessageHash" (location: (source ID: 43, lines: 51..54, bytes: 1596..1812), hits: 1)
+-  runtime IC 240 -> Item 28: Line (location: (source ID: 43, lines: 52..53, bytes: 1693..1805), hits: 2)
+-  runtime IC 240 -> Item 29: Statement (location: (source ID: 43, lines: 52..53, bytes: 1693..1805), hits: 2)
+-  runtime IC 240 -> Item 30: Statement (location: (source ID: 43, lines: 52..53, bytes: 1700..1805), hits: 2)
+-  runtime IC 126 -> Item 31: Line (location: (source ID: 43, lines: 55..63, bytes: 1818..2075), hits: 0)
+-  runtime IC 126 -> Item 32: Function "isValidSignature" (location: (source ID: 43, lines: 55..63, bytes: 1818..2075), hits: 0)
+-  runtime IC 372 -> Item 33: Line (location: (source ID: 43, lines: 60..61, bytes: 1973..2026), hits: 1)
+-  runtime IC 372 -> Item 34: Statement (location: (source ID: 43, lines: 60..61, bytes: 1973..2026), hits: 1)
+-  runtime IC 373 -> Item 35: Statement (location: (source ID: 43, lines: 60..61, bytes: 1996..2026), hits: 1)
+-  runtime IC 387 -> Item 36: Line (location: (source ID: 43, lines: 61..62, bytes: 2036..2068), hits: 1)
+-  runtime IC 387 -> Item 37: Statement (location: (source ID: 43, lines: 61..62, bytes: 2036..2068), hits: 1)
+
